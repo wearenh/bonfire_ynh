@@ -107,6 +107,22 @@ The PostgreSQL database can be accessed with:
 sudo -u postgres psql bonfire
 ```
 
+### Flavour
+
+This package installs the Bonfire **Community** release. Bonfire 1.1.0 does not publish a Social tarball. An upgrade from Social 1.0.7 switches the instance to Community: existing accounts and posts remain, and the 1.1 database migrations only go forward. Details are in the pre-upgrade notice.
+
+### Settings the package keeps
+
+`__INSTALL_DIR__/.env` is regenerated from the package template on upgrade, then values already in the live file are put back. These are always set, because YunoHost's Postfix and PostgreSQL need them:
+
+- `DB_MIGRATE_INDEXES_CONCURRENTLY=false`
+- `MAIL_PORT=587`
+- `MAIL_SSL=false`
+
+Do not remove them. `DB_MIGRATE_INDEXES_CONCURRENTLY` must be the string `false`. Secrets already in the file (session keys, the Meilisearch key, web-push keys) are left as they are. `HOSTNAME`, `PORT`, `SERVER_PORT`, and the `POSTGRES_*` / `DATABASE_URL` lines are refreshed from YunoHost's current settings.
+
+Uploads are stored in `__INSTALL_DIR__/data/uploads/`, not in `__DATA_DIR__/uploads/`. The upgrade keeps that directory. Meilisearch data is `__DATA_DIR__/meilisearch`.
+
 ### File Locations
 
 - Installation directory: `__INSTALL_DIR__`
