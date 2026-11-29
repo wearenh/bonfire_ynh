@@ -5,7 +5,7 @@ name = "Bonfire"
 description.en = "Federated social networking server built on ActivityPub open protocol"
 description.fr = "Serveur de réseautage social fédéré basé sur le protocole ouvert ActivityPub"
 
-version = "1.0.7~ynh8"
+version = "1.1.0~ynh2"
 
 maintainers = ["Lapineige"]
 
@@ -122,7 +122,9 @@ ram.runtime = "1000M"
     in_subdir = true
     
     autoupdate.strategy = "latest_github_release"
-    autoupdate.asset = ".*amd64-debian-bookworm.tar.gz"
+    # Pin Community. The same release also publishes an Open Science tarball,
+    # and 1.1.0 publishes no Social tarball. A broader pattern can switch flavour.
+    autoupdate.asset = "bonfire-community-amd64-debian-bookworm.tar.gz"
 
     [resources.sources.meili]
     amd64.url = "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-linux-amd64"

@@ -9,3 +9,5 @@ test_format = 1.0
     exclude = ["install.subdir", "change_url"]
 
     test_upgrade_from.d92c974b2ed359a25bf9b1855ae172e8164b80c6.name = "Upgrade from 1.0.0-rc36~ynh3"
+    # master of this package at 1.0.7~ynh1 (the Social build production is on)
+    test_upgrade_from.d03e3b0da2604331afb8adf269a3dcc0c62c4470.name = "Upgrade from 1.0.7~ynh1"
