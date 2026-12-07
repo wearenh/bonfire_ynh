@@ -6,7 +6,8 @@ description.en = "Federated social networking server built on ActivityPub open p
 description.fr = "Serveur de réseautage social fédéré basé sur le protocole ouvert ActivityPub"
 
 # fork: latest stable Bonfire release is v1.1.2, not 1.0.7
-version = "1.1.2~ynh1"
+# fork: ~ynh2 re-renders .env so MAIL_SSL=false is applied on upgrade
+version = "1.1.2~ynh2"
 
 maintainers = ["Lapineige"]
 
