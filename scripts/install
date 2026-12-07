@@ -19,6 +19,10 @@ ynh_script_progression "Downloading Bonfire release (this may take a few minutes
 # Download and extract pre-built release
 ynh_setup_source --dest_dir="$install_dir"
 
+# fork: 1.1.2 still compresses LiveView websockets in the Bandit branch of runtime.exs
+python3 "$YNH_APP_BASEDIR/scripts/_patch_bandit_runtime.py" "$install_dir" \
+    || ynh_die "Could not disable Bandit websocket compression in the Bonfire release."
+
 #=================================================
 # GENERATE SECRETS
 #=================================================
@@ -149,10 +153,12 @@ ynh_script_progression "Running database migrations..."
 
 # Run migrations using the Bonfire release command with all required env vars
 cd "$install_dir"
+    # fork: this eval does not load .env; unset is not "false", so indexes would be built CONCURRENTLY
     ynh_exec_as_app HOME=$install_dir \
     MIX_ENV=prod \
     FLAVOUR=social \
     WITH_DOCKER=no \
+    DB_MIGRATE_INDEXES_CONCURRENTLY=false \
     DATABASE_URL="postgresql://$db_user:$db_pwd@localhost/$db_name" \
     POSTGRES_USER="$db_user" \
     POSTGRES_PASSWORD="$db_pwd" \

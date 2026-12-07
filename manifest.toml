@@ -5,7 +5,8 @@ name = "Bonfire"
 description.en = "Federated social networking server built on ActivityPub open protocol"
 description.fr = "Serveur de réseautage social fédéré basé sur le protocole ouvert ActivityPub"
 
-version = "1.0.7~ynh8"
+# fork: latest stable Bonfire release is v1.1.2, not 1.0.7
+version = "1.1.2~ynh1"
 
 maintainers = ["Lapineige"]
 
@@ -21,7 +22,8 @@ code = "https://github.com/bonfire-networks/bonfire-app"
 yunohost = ">= 12.1.17"
 helpers_version = "2.1"
 multi_instance = false
-architectures = "all"
+# fork: v1.1.2 has no arm64 build, only amd64
+architectures = ["amd64"]
 
 ldap = false
 sso = false
@@ -117,8 +119,9 @@ ram.runtime = "1000M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/bonfire-networks/bonfire-app/releases/download/v1.1.0/bonfire-community-amd64-debian-bookworm.tar.gz"
-    sha256 = "c596e397c38b84db9fe1991da69097715ce201cdfe43d1d40cd936eb00412c28"
+    # fork: Bonfire 1.1.2 Community amd64 Debian 12 tarball
+    url = "https://github.com/bonfire-networks/bonfire-app/releases/download/v1.1.2/bonfire-community-amd64-debian-bookworm.tar.gz"
+    sha256 = "9660ea13f570ce8c541183f5e9789d834eef7ad461cf326a3c109b1a73503f52"
     in_subdir = true
     
     autoupdate.strategy = "latest_github_release"

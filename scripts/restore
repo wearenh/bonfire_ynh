@@ -9,6 +9,10 @@ ynh_script_progression "Restoring the app main directory..."
 
 ynh_restore "$install_dir"
 
+# fork: re-apply the Bandit websocket patch; a backup taken before it still compresses LiveView sockets
+python3 "$YNH_APP_BASEDIR/scripts/_patch_bandit_runtime.py" "$install_dir" \
+    || ynh_die "Could not disable Bandit websocket compression in the Bonfire release."
+
 #=================================================
 # RESTORE THE DATA DIR
 #=================================================

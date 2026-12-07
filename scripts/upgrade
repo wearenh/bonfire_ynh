@@ -27,6 +27,10 @@ ynh_script_progression "Upgrading source files..."
 # Download and extract new pre-built release
 ynh_setup_source --dest_dir="$install_dir" --full_replace
 
+# fork: a replaced release ships a fresh runtime.exs, so the Bandit websocket patch has to be applied again
+python3 "$YNH_APP_BASEDIR/scripts/_patch_bandit_runtime.py" "$install_dir" \
+    || ynh_die "Could not disable Bandit websocket compression in the Bonfire release."
+
 # Download and install Meilisearch
 meili_version="$(cat "$YNH_APP_BASEDIR/manifest.toml" | toml_to_json | 
 jq -r '.resources.sources.meili.amd64.url
